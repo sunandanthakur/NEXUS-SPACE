@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 6%;
+    --foreground: 200 20% 90%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 200 20% 90%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 200 20% 90%;
+
+    --primary: 185 80% 50%;
+    --primary-foreground: 220 25% 6%;
+
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 200 20% 85%;
+
+    --muted: 220 15% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 260 60% 60%;
+    --accent-foreground: 200 20% 95%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 185 80% 50%;
+
+    --radius: 0.75rem;
+
+    --success: 150 60% 45%;
+    --warning: 40 90% 55%;
+    --info: 200 80% 55%;
+
+    --glow-primary: 0 0 20px hsl(185 80% 50% / 0.3);
+    --glow-accent: 0 0 20px hsl(260 60% 60% / 0.3);
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 200 20% 85%;
+    --sidebar-primary: 185 80% 50%;
+    --sidebar-primary-foreground: 220 25% 6%;
+    --sidebar-accent: 220 15% 14%;
+    --sidebar-accent-foreground: 200 20% 85%;
+    --sidebar-border: 215 20% 18%;
+    --sidebar-ring: 185 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  .text-glow {
+    text-shadow: 0 0 10px hsl(185 80% 50% / 0.5);
+  }
+  .border-glow {
+    border-color: hsl(185 80% 50% / 0.3);
+    box-shadow: inset 0 0 20px hsl(185 80% 50% / 0.05), 0 0 15px hsl(185 80% 50% / 0.1);
+  }
+  .glass {
+    background: hsl(220 20% 10% / 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(215 20% 18% / 0.5);
+  }
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(215 20% 18% / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(215 20% 18% / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
